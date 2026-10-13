@@ -85,9 +85,20 @@ npx expo start --dev-client
 
 `npx expo prebuild` で生成される `android/` `ios/` はコミットしない（.gitignore 済み。EAS がビルド時に生成する）。
 
-## 環境変数
+## 環境変数・署名鍵
 
 ビルドに要る環境変数は無い（課金は Google Play Billing を直接使うので、外部サービスの SDK キーも要らない）。
+
+release の署名鍵だけは要る。**新しい PC では最初に1回だけ**、リポジトリ直下（`mobile/` の親）で復元する:
+
+```powershell
+cd ..                                                       # classClassfy/
+pnpm bws node scripts/restore-credentials.mjs --dir mobile
+```
+
+Bitwarden Secrets Manager のプロジェクト `apps` から `MOSAIC__ANDROID_KEYSTORE__FILE` ほか4件を取り、
+`mobile/credentials/android/keystore.jks` と `mobile/credentials.json` を書き出す。
+`BWS_TOKEN_APPS` と bws CLI が要る（非公開リポジトリ `ohru131/handbook` の `secrets/README.md`）。
 
 ## EAS ビルド
 
@@ -113,7 +124,7 @@ cd android && ./gradlew.bat installDebug --console=plain    # 初回は約15分
 - JS だけの変更なら debug APK の作り直しは要らない（dev-client が Metro から読む）。作り直すのは依存・`app.config.ts`・`plugins/` が変わったときだけ。
 - Metro は `npx expo start --dev-client --port 8082`（この開発機は 8081 を別プロセスが占有している）→ `adb reverse tcp:8081 tcp:8082` と `adb reverse tcp:8082 tcp:8082` → `adb shell am start -a android.intent.action.VIEW -d "'fairclass://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8082'" com.ohru131.mosaic.debug`。
 - `expo start` が `tsconfig.json` を整形し直す（`expo-env.d.ts` が include から消える）ことがある。コミットに混ぜない。
-- **release の署名**: `credentials.json`（`android.keystore` に `keystorePath` / `keystorePassword` / `keyAlias` / `keyPassword`）を置くと、`plugins/withLocalReleaseSigning.js` が prebuild のたびに `android/keystore.properties` を作り、`bundleRelease` を upload key で署名する。無ければ debug 鍵で署名される（Play に弾かれる）。`credentials.json`・`credentials/`・`keystore.properties` は .gitignore 済み。**絶対にコミットしない。**
+- **release の署名**: `credentials.json`（`android.keystore` に `keystorePath` / `keystorePassword` / `keyAlias` / `keyPassword`）は Bitwarden から復元する（上の「環境変数・署名鍵」。`pnpm bws node scripts/restore-credentials.mjs --dir mobile`）。これを置くと、`plugins/withLocalReleaseSigning.js` が prebuild のたびに `android/keystore.properties` を作り、`bundleRelease` を upload key で署名する。無ければ debug 鍵で署名される（Play に弾かれる）。`credentials.json`・`credentials/`・`keystore.properties` は .gitignore 済み。**絶対にコミットしない。**
 - バージョンは `app.config.ts` の `version` と `android.versionCode`（Play で未使用の値）を上げてから prebuild する。
 - release AAB は `cd android && ./gradlew.bat bundleRelease --console=plain`（約15分）→ `android/app/build/outputs/bundle/release/app-release.aab`。`keytool -printcert -jarfile <aab>` の SHA1 が upload key（EAS の Build Credentials・Default）と一致することを確かめる。
 - **release は R8 で縮小・難読化する**（`app.config.ts` の `expo-build-properties` の `enableMinifyInReleaseBuilds` / `enableShrinkResourcesInReleaseBuilds`、最適化は `plugins/withR8Optimize.js`）。難読化・最適化・縮小のどれかが 25% を下回ると Play Console が「DEX コードの最適化がしきい値を下回っています」と警告する（`release.mjs check` が AAB の `r8.json` から同じ割合を出す）。R8 は debug では動かないので、**ネイティブの依存を足したり上げたりしたら release を実機に入れて確かめる**（`cd android && ./gradlew.bat assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`。debug 版とは別アプリなので並べて入る。Play から入れた版があると署名鍵が違うので `INSTALL_FAILED_UPDATE_INCOMPATIBLE` で弾かれる。先にアンインストールするか、内部テストに上げて Play から入れる）。リフレクションで呼ばれるクラスが消されていたら `ClassNotFoundException` などで落ちるので、`expo-build-properties` の `extraProguardRules` に `-keep` を足す。難読化の対応表は AAB に同梱され（`BUNDLE-METADATA/.../proguard.map`）、Play が自動で使うので別途アップロードは要らない。

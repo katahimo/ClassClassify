@@ -4,18 +4,19 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "bws": "node scripts/bws-env.mjs --project 057e4569-466e-4ff5-9d06-a1b7f02f57c6 --prefix MOSAIC__ --token-env BWS_TOKEN_APPS --",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "samples:generate": "tsx scripts/generate-samples.ts",
-    "play:listing": "node scripts/push-play-listing.mjs",
+    "play:listing": "node scripts/bws-env.mjs --project 057e4569-466e-4ff5-9d06-a1b7f02f57c6 --prefix MOSAIC__ --token-env BWS_TOKEN_APPS -- node scripts/push-play-listing.mjs",
     "release:check": "node scripts/release.mjs check",
     "release:notes": "node scripts/release.mjs notes",
     "release:build": "node scripts/release.mjs build",
     "release:pack": "node scripts/release.mjs pack",
-    "release:upload": "node scripts/release.mjs upload",
-    "release:ship": "node scripts/release.mjs ship"
+    "release:upload": "node scripts/bws-env.mjs --project 057e4569-466e-4ff5-9d06-a1b7f02f57c6 --prefix MOSAIC__ --token-env BWS_TOKEN_APPS -- node scripts/release.mjs upload",
+    "release:ship": "node scripts/bws-env.mjs --project 057e4569-466e-4ff5-9d06-a1b7f02f57c6 --prefix MOSAIC__ --token-env BWS_TOKEN_APPS -- node scripts/release.mjs ship"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

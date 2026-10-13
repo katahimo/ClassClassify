@@ -95,4 +95,33 @@ node scripts/push-play-pricing.mjs                   # Pro の国別価格（既
 
 ローカルで Google 連携を試すには `.env.local` に `VITE_GOOGLE_CLIENT_ID` / `VITE_GOOGLE_API_KEY` / `VITE_GOOGLE_APP_ID` を書く。
 
+## 秘密情報
+
+Google Play Developer API のサービスアカウント鍵は [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) の
+プロジェクト `apps` に `MOSAIC__GOOGLE_PLAY_SERVICE_ACCOUNT_JSON__FILE` として base64 で置いてある。
+`scripts/bws-env.mjs` が実行時だけ一時ファイルに展開し、終了時に消す。リポジトリには鍵を置かない。
+
+```powershell
+winget install --id Bitwarden.BWS --exact                                    # bws CLI（初回のみ）
+[Environment]::SetEnvironmentVariable("BWS_TOKEN_APPS", "<token>", "User")   # ma-apps のトークン（初回のみ）
+# 設定後はターミナルを開き直す
+```
+
+`pnpm play:listing` / `pnpm release:upload` / `pnpm release:ship` は注入込み。包んでいないコマンドは
+`pnpm bws` を前置する（例: `pnpm bws node scripts/push-play-pricing.mjs`）。`dev` / `build` / `test` は注入しない。
+
+### 別の PC で構築する（初回だけ）
+
+スマホ版の release ビルドには Android の署名鍵が要る。Bitwarden から復元する:
+
+```powershell
+pnpm bws node scripts/restore-credentials.mjs --dir mobile
+```
+
+`mobile/credentials/android/keystore.jks` と `mobile/credentials.json` を書き出す。どちらも `.gitignore` 済み。
+**これを実行しないと release ビルドが debug 鍵で署名され、Play に弾かれる。**
+既にファイルがある場合は上書きせず停止する（上書きは `--force`）。Web 版だけなら不要。
+
+運用の全体像は非公開リポジトリ `ohru131/handbook` の `secrets/README.md`。
+
 技術スタック: React 19 / TypeScript / Vite / Tailwind CSS v4 / SheetJS
