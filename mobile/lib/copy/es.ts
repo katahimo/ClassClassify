@@ -217,7 +217,7 @@ export const ES_COPY: Record<CopyKey, string> = {
   clearData: 'Borrar la lista y los resultados de este dispositivo',
   clearTitle: 'Borrar lista y resultados',
   clearBody: 'Se eliminarán la lista, los resultados y las distribuciones guardadas en este dispositivo. No se puede deshacer.',
-  footer: 'FairClass · ayuda para armar grupos (versión web gratuita: https://ohru131.github.io/ClassClassify/)',
+  footer: 'FairClass · ayuda para armar grupos (versión web gratuita: https://fairclass.katahimo.com/)',
 
   purchaseStoreOnly: 'Las compras están disponibles en la app de Android (Google Play).',
   purchaseStatusFailed: 'No se pudo cargar la información de compra. Inténtalo más tarde.',

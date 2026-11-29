@@ -10,7 +10,7 @@ const GOOGLE_PRIVACY = 'https://policies.google.com/privacy'
 export const PRIVACY_UPDATED = '2026-10-11'
 
 /**
- * 公開ページ（https://ohru131.github.io/ClassClassify/privacy/）の冒頭に出す「このポリシーの対象」。
+ * 公開ページ（https://fairclass.katahimo.com/privacy/）の冒頭に出す「このポリシーの対象」。
  * アプリ内の画面では出さない（アプリの中にいる時点で対象は自明なため）。
  */
 export const PRIVACY_SCOPE: Record<AppLanguage, string> = {

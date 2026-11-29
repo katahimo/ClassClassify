@@ -2,7 +2,7 @@
 
 生徒の特性（性別・学力・支援の必要性など）が各クラスに均等に散らばるよう、クラス分け・グループ分けを自動で行う Web アプリ。
 
-**▶ https://ohru131.github.io/ClassClassify/**
+**▶ https://fairclass.katahimo.com/**
 
 - 登録・トークン不要、完全無料
 - 名簿データはブラウザ内だけで処理（サーバーへ送信しない）
@@ -15,7 +15,7 @@
 
 ### 言語
 
-- 既定の言語は、URL の `?lang=`（`ja` / `en` / `ko` / `es` / `de` / `pt-BR`。`pt` だけでも可）→ 前回選んだ言語（ブラウザに保存）→ ブラウザの言語 → 英語 の順で決まる。例: `https://ohru131.github.io/ClassClassify/?lang=ko`
+- 既定の言語は、URL の `?lang=`（`ja` / `en` / `ko` / `es` / `de` / `pt-BR`。`pt` だけでも可）→ 前回選んだ言語（ブラウザに保存）→ ブラウザの言語 → 英語 の順で決まる。例: `https://fairclass.katahimo.com/?lang=ko`
 - Excel のシート名・見出し・結果の出力、ひな形、Google スプレッドシートの出力は選択中の言語で出す。**読み込みはどの言語のシート名・見出しでも受け付ける**（日本語のファイルは従来どおり）。
 - サンプル名簿は言語ごとに、その国の学校でクラス分けに配慮される項目で作ってある（`public/samples/<lang>/`、生成は `npm run samples:generate`。項目と根拠は [docs/i18n-glossary.md](docs/i18n-glossary.md) 第3節）。
 - 訳語は [docs/i18n-glossary.md](docs/i18n-glossary.md) に揃える。言語の定義はスマホ版と共通（`src/i18n/languages.ts`）、UI 文言は `src/copy/`（英語のキー集合が正で、欠けると型エラー）。
@@ -30,7 +30,7 @@
 Google Play への提出一式:
 
 - [docs/play-console/submission-checklist.md](docs/play-console/submission-checklist.md) — Play Console の全項目を触る順に（データセーフティ・レーティング・審査員向けの手順・国別価格は同じフォルダ）
-- プライバシーポリシー: **https://ohru131.github.io/ClassClassify/privacy/**（`privacy/index.html`。本文はスマホ版と共通の `src/i18n/privacy.ts` からビルド時に6言語ぶん埋め込む。`?lang=ko` などで切り替え）
+- プライバシーポリシー: **https://fairclass.katahimo.com/privacy/**（`privacy/index.html`。本文はスマホ版と共通の `src/i18n/privacy.ts` からビルド時に6言語ぶん埋め込む。`?lang=ko` などで切り替え）
 - ストア用の画像: [submission-assets/README.md](submission-assets/README.md)（アイコン・フィーチャーグラフィック・スマホ／タブレット／Chromebook のスクリーンショット）
 
 ## 使い方

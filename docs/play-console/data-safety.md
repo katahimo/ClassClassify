@@ -22,7 +22,7 @@ Play の定義上、サードパーティ SDK が送るものも開発者の収�
 | 書き出した Excel・PDF は OS の共有シートで利用者が送り先を選ぶ（アプリが送るのではない） | `mobile/lib/xlsx-files.ts`、`mobile/lib/print.ts`、`mobile/lib/app-files.ts` |
 | 「この端末の名簿と結果を消去」で保存データと書き出しのキャッシュを消せる | `mobile/lib/project-store.tsx` の `clearProject`、`mobile/app/(tabs)/pro.tsx` |
 | アカウント・ログインは無い | アプリ全体（認証の画面・SDK が無い） |
-| プライバシーポリシーの本文 | `src/i18n/privacy.ts`（公開ページ `https://ohru131.github.io/ClassClassify/privacy/` も同じ文言から作る） |
+| プライバシーポリシーの本文 | `src/i18n/privacy.ts`（公開ページ `https://fairclass.katahimo.com/privacy/` も同じ文言から作る） |
 
 **決済のデータの扱い**: 支払いは Google Play が処理し、購入の記録も Google Play が持つ（Google のプライバシーポリシーに従う）。
 アプリは端末の Play ストアから「`fairclass_pro` を買ったか」を読むだけで、その結果を端末の外へ送らない。
@@ -66,7 +66,7 @@ Play Billing は Google Play の一部で、そこでの決済の処理は開発
 |---|---|
 | 広告 | **広告は含まれていない**（`src/i18n/privacy.ts`「広告は表示しません」） |
 | 広告 ID（Advertising ID）の使用 | **いいえ**。リリース AAB のマニフェストに `com.google.android.gms.permission.AD_ID` が入っていないことを確認する |
-| プライバシーポリシー | `https://ohru131.github.io/ClassClassify/privacy/`（6言語・`?lang=ja` などで切り替え） |
+| プライバシーポリシー | `https://fairclass.katahimo.com/privacy/`（6言語・`?lang=ja` などで切り替え） |
 
 ## 提出前の確認（実物で）
 

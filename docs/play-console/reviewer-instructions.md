@@ -24,9 +24,9 @@ How to test (about 2 minutes):
    Without Pro they open the Pro screen. License testers can buy Pro without being charged.
 
 Importing an Excel file: use "Choose an Excel file (.xlsx)". Sample files are available at
-https://ohru131.github.io/ClassClassify/samples/en/sample1.xlsx (also ja, ko, es, de, pt-BR).
+https://fairclass.katahimo.com/samples/en/sample1.xlsx (also ja, ko, es, de, pt-BR).
 
-The app shows no ads and has no account. Privacy policy: https://ohru131.github.io/ClassClassify/privacy/
+The app shows no ads and has no account. Privacy policy: https://fairclass.katahimo.com/privacy/
 ```
 
 > ボタン名は英語 UI（`mobile/lib/copy/en.ts`）のもの。審査員の端末が日本語なら「名簿 > サンプルで試す > クラス分け（80名・4組）」
@@ -48,7 +48,7 @@ The app shows no ads and has no account. Privacy policy: https://ohru131.github.
 
 - アプリにはサンプル名簿が言語ごとに3つ入っている（`mobile/lib/samples.generated.ts`。ファイルは不要）。
 - ファイルから読み込む経路を試すときは、Web 版で公開しているサンプルを端末にダウンロードして「Excel ファイルを選ぶ」から選ぶ:
-  - `https://ohru131.github.io/ClassClassify/samples/<lang>/sample1.xlsx`（80名・4組、ペア指定あり）
+  - `https://fairclass.katahimo.com/samples/<lang>/sample1.xlsx`（80名・4組、ペア指定あり）
   - `…/sample2.xlsx`（80名・シンプル）、`…/sample-group.xlsx`（30名・6班）
   - `<lang>` は `ja` / `en` / `ko` / `es` / `de` / `pt-BR`。**どの言語のシート名・見出しのファイルも読み込める。**
 - Excel のひな形は「Excel のひな形を入手」で共有シートから保存できる（無料）。

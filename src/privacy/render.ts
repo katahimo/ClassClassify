@@ -1,7 +1,7 @@
 import { PRIVACY, PRIVACY_SCOPE, PRIVACY_TITLE, PRIVACY_UPDATED, PRIVACY_UPDATED_LABEL } from '../i18n/privacy'
 import { APP_LANGUAGES, LANGUAGE_META, type AppLanguage } from '../i18n/languages'
 
-// 公開用プライバシーポリシー（https://ohru131.github.io/ClassClassify/privacy/）の本文を組み立てる純関数。
+// 公開用プライバシーポリシー（https://fairclass.katahimo.com/privacy/）の本文を組み立てる純関数。
 // **本文の情報源は src/i18n/privacy.ts だけ（スマホ版と共通）**で、ここに文章を書かない
 // （アプリ内の画面とストアに登録する URL の中身が食い違うと、審査でもデータセーフティでも説明が付かない）。
 // ビルド時に vite.config.ts のプラグインが privacy/index.html の <!--PRIVACY_CONTENT--> へ埋め込むので、

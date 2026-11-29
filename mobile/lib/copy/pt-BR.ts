@@ -217,7 +217,7 @@ export const PT_BR_COPY: Record<CopyKey, string> = {
   clearData: 'Apagar a lista e o resultado deste aparelho',
   clearTitle: 'Apagar lista e resultado',
   clearBody: 'A lista, o resultado e as enturmações salvas neste aparelho serão apagados. Não é possível desfazer.',
-  footer: 'FairClass · ajuda para montar turmas (versão web gratuita: https://ohru131.github.io/ClassClassify/)',
+  footer: 'FairClass · ajuda para montar turmas (versão web gratuita: https://fairclass.katahimo.com/)',
 
   purchaseStoreOnly: 'As compras estão disponíveis no app para Android (Google Play).',
   purchaseStatusFailed: 'Não foi possível carregar as informações de compra. Tente mais tarde.',

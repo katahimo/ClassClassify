@@ -217,7 +217,7 @@ export const KO_COPY: Record<CopyKey, string> = {
   clearData: '이 기기의 명단과 결과 지우기',
   clearTitle: '명단과 결과 지우기',
   clearBody: '이 기기에 저장된 명단, 편성 결과, 저장한 편성을 모두 삭제합니다. 되돌릴 수 없습니다.',
-  footer: 'FairClass · 반 편성 도우미(웹 버전 무료: https://ohru131.github.io/ClassClassify/)',
+  footer: 'FairClass · 반 편성 도우미(웹 버전 무료: https://fairclass.katahimo.com/)',
 
   purchaseStoreOnly: '구매는 Android 앱(Google Play)에서 이용할 수 있습니다.',
   purchaseStatusFailed: '구매 정보를 불러오지 못했습니다. 잠시 후 다시 시도하십시오.',

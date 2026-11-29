@@ -31,7 +31,7 @@ Google Cloud で「OAuth クライアント ID」「API キー」を作り、Git
 1. 「API とサービス」→「認証情報」→「認証情報を作成」→「OAuth クライアント ID」
 2. アプリケーションの種類: **ウェブ アプリケーション**
 3. 「承認済みの JavaScript 生成元」に追加:
-   - `https://ohru131.github.io`
+   - `https://fairclass.katahimo.com`
    - `http://localhost:5173`（ローカル開発する場合）
 4. 作成後に表示される **クライアント ID**（`xxxx.apps.googleusercontent.com`）を控える → `GOOGLE_CLIENT_ID`
    - クライアントシークレットは不要
@@ -40,7 +40,7 @@ Google Cloud で「OAuth クライアント ID」「API キー」を作り、Git
 
 1. 「認証情報を作成」→「API キー」
 2. 作成したキーの「キーを編集」で制限をかける（推奨）
-   - アプリケーションの制限: **ウェブサイト** → `https://ohru131.github.io/*`（必要なら `http://localhost:5173/*`）
+   - アプリケーションの制限: **ウェブサイト** → `https://fairclass.katahimo.com/*`（必要なら `http://localhost:5173/*`）
    - API の制限: **Google Picker API** のみ
 3. キーを控える → `GOOGLE_API_KEY`
 
@@ -69,7 +69,7 @@ Google Cloud で「OAuth クライアント ID」「API キー」を作り、Git
 
 | 症状 | 対処 |
 | --- | --- |
-| `redirect_uri_mismatch` / `origin_mismatch` | 手順4の JavaScript 生成元に `https://ohru131.github.io` があるか確認（末尾スラッシュなし、パスなし） |
+| `redirect_uri_mismatch` / `origin_mismatch` | 手順4の JavaScript 生成元に `https://fairclass.katahimo.com` があるか確認（末尾スラッシュなし、パスなし） |
 | 「このアプリは Google で確認されていません」 | 同意画面が「テスト」のまま。手順3-4で本番環境に公開するか、テストユーザーに追加 |
 | Picker が「API キーが無効」 | API キーのリファラ制限と、Google Picker API の有効化を確認 |
 | シートを選んでも 404 / 権限エラー | `GOOGLE_APP_ID` がプロジェクト番号（数字）になっているか確認。プロジェクト ID（英字）ではない |

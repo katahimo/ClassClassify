@@ -217,7 +217,7 @@ export const EN_COPY = {
   clearData: 'Erase roster and results on this device',
   clearTitle: 'Erase roster and results',
   clearBody: 'This deletes the roster, results and saved placements on this device. It cannot be undone.',
-  footer: 'FairClass · class placement helper (free web version: https://ohru131.github.io/ClassClassify/)',
+  footer: 'FairClass · class placement helper (free web version: https://fairclass.katahimo.com/)',
 
   purchaseStoreOnly: 'Purchases are available in the Android app (Google Play).',
   purchaseStatusFailed: 'Could not load your purchase information. Please try again later.',

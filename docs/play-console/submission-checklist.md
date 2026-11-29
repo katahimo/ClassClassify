@@ -45,7 +45,7 @@
 
 ダッシュボードの「アプリのセットアップ」に出る順。**広告の申告をレーティングより先に**済ませる。
 
-- [ ] **プライバシー ポリシー**: `https://ohru131.github.io/ClassClassify/privacy/`
+- [ ] **プライバシー ポリシー**: `https://fairclass.katahimo.com/privacy/`
   - Web 版と一緒に GitHub Pages へ出る（`privacy/index.html`、本文は `src/i18n/privacy.ts` からビルド時に埋め込む。6言語・`?lang=ja` などで切り替え）。
   - **main にマージしてデプロイが通ったあと**、ブラウザで開けることを確かめてから登録する（`.github/workflows/deploy.yml` が `dist/privacy/index.html` の存在を検査する）。
 - [ ] **アプリへのアクセス**: 「すべての機能を特別なアクセス権なしで利用できる」（ログイン無し）→ [`reviewer-instructions.md`](reviewer-instructions.md)
@@ -73,7 +73,7 @@
     ただし教育カテゴリは子ども向けアプリが多いので、掲載の絵と文が子ども向けに見えないようにする（`content-rating.md` 2節）。
   - 迷ったら: 教育で出し、検索流入（「クラス分け」「class placement」）が伸びなければ仕事効率化で比べる（カテゴリはいつでも変えられる）。
 - [ ] **タグ**: 「教育」系のタグから教員向け・学校の運営に近いものを最大5つ【要確認：Play Console の候補一覧で選ぶ】
-- [ ] **連絡先**: メール【要決定】（必須・公開）、ウェブサイト `https://ohru131.github.io/ClassClassify/`（任意）、電話（任意・空欄でよい）
+- [ ] **連絡先**: メール【要決定】（必須・公開）、ウェブサイト `https://fairclass.katahimo.com/`（任意）、電話（任意・空欄でよい）
 - [ ] **外部マーケティング**: 既定（Google のマーケティングに使ってよい）でよい
 
 ## 4. ストアの掲載情報（「拡大」→「メインのストアの掲載情報」＋言語ごとの翻訳）

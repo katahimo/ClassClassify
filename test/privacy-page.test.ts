@@ -9,7 +9,7 @@ import { PRIVACY, PRIVACY_SCOPE } from '../src/i18n/privacy'
 import { APP_LANGUAGES } from '../src/i18n/languages'
 import { linkify, renderPrivacyContent } from '../src/privacy/render'
 
-// Play Console に登録するプライバシーポリシーの URL（https://ohru131.github.io/ClassClassify/privacy/）が
+// Play Console に登録するプライバシーポリシーの URL（https://fairclass.katahimo.com/privacy/）が
 // 実際にデプロイ物（dist/）に入り、アプリ内の画面と同じ本文を6言語ぶん持っていることを確かめる。
 
 describe('公開用プライバシーポリシー', () => {

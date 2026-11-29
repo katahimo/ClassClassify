@@ -217,7 +217,7 @@ export const DE_COPY: Record<CopyKey, string> = {
   clearData: 'Liste und Ergebnis auf diesem Gerät löschen',
   clearTitle: 'Liste und Ergebnis löschen',
   clearBody: 'Die Liste, die Einteilung und die gespeicherten Einteilungen auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.',
-  footer: 'FairClass · Hilfe bei der Klasseneinteilung (kostenlose Webversion: https://ohru131.github.io/ClassClassify/)',
+  footer: 'FairClass · Hilfe bei der Klasseneinteilung (kostenlose Webversion: https://fairclass.katahimo.com/)',
 
   purchaseStoreOnly: 'Käufe sind in der Android-App (Google Play) möglich.',
   purchaseStatusFailed: 'Kaufinformationen konnten nicht geladen werden. Bitte später erneut versuchen.',

@@ -183,7 +183,7 @@ consume するかどうかは Play Console ではなく**アプリのコード�
 - 名簿・設定・結果は AsyncStorage（端末内）にだけ保存し、端末の外へは送らない。「Pro・設定」から消去できる（書き出した Excel・PDF とファイル選択時のコピーもキャッシュから消す）。
 - **Android はアプリのバックアップを無効にしている**（`android.allowBackup: false`）。有効のままだと AsyncStorage の名簿が Google ドライブへの自動バックアップに含まれる。iOS は、利用者が管理する端末自体のバックアップ（iCloud・パソコン）に含まれうる（プライバシーポリシーにもそう書いてある）。
 - **アプリからは何も外部へ送らない**。Pro の決済は Google Play が行い、購入の状態は端末の Play ストアに問い合わせるだけ（識別子・レシートをどこにも送らない）。広告・解析 SDK・外部の課金サービスは入れていない（`app/privacy.tsx`）。
-- ストアの掲載に使うプライバシーポリシーの URL は **https://ohru131.github.io/ClassClassify/privacy/**。この画面と同じ `lib/copy/privacy.ts` から Web 版のビルドで作る（`../privacy/index.html`・`../src/privacy/render.ts`）ので、**本文を変えたらアプリと公開ページの両方が変わる**（公開ページは main へのマージでデプロイされる）。
+- ストアの掲載に使うプライバシーポリシーの URL は **https://fairclass.katahimo.com/privacy/**。この画面と同じ `lib/copy/privacy.ts` から Web 版のビルドで作る（`../privacy/index.html`・`../src/privacy/render.ts`）ので、**本文を変えたらアプリと公開ページの両方が変わる**（公開ページは main へのマージでデプロイされる）。
 
 ### Play Console のデータセーフティ（申告の目安）
 

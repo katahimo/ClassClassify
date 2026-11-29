@@ -216,7 +216,7 @@ export const JA_COPY: Record<CopyKey, string> = {
   clearData: 'この端末の名簿と結果を消去',
   clearTitle: '名簿と結果を消去',
   clearBody: 'この端末に保存している名簿・編成結果・保存した編成をすべて削除します。元には戻せません。',
-  footer: 'FairClass · クラス編成のお手伝い（Web 版は無料・https://ohru131.github.io/ClassClassify/）',
+  footer: 'FairClass · クラス編成のお手伝い（Web 版は無料・https://fairclass.katahimo.com/）',
 
   purchaseStoreOnly: '購入は Android のアプリ版（Google Play）でご利用いただけます。',
   purchaseStatusFailed: '購入の情報を確かめられませんでした。少し時間をおいて、もう一度お試しください。',
