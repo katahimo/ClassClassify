@@ -46,7 +46,7 @@ Google Cloud で「OAuth クライアント ID」「API キー」を作り、Git
 
 ## 6. GitHub に登録してデプロイ
 
-1. https://github.com/ohru131/ClassClassify/settings/variables/actions を開く
+1. https://github.com/katahimo/ClassClassify/settings/variables/actions を開く
 2. 「Variables」タブ →「New repository variable」で3つ登録（Secrets ではなく Variables）
 
    | Name | Value |
@@ -55,7 +55,7 @@ Google Cloud で「OAuth クライアント ID」「API キー」を作り、Git
    | `GOOGLE_API_KEY` | 手順5の API キー |
    | `GOOGLE_APP_ID` | 手順1のプロジェクト番号 |
 
-3. https://github.com/ohru131/ClassClassify/actions/workflows/deploy.yml →「Run workflow」で再デプロイ
+3. https://github.com/katahimo/ClassClassify/actions/workflows/deploy.yml →「Run workflow」で再デプロイ
 
 クライアント ID・API キーはブラウザに配信される前提の値で、秘密情報ではない（上記の生成元・リファラ制限で他サイトからの悪用を防ぐ）。
 

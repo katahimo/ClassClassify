@@ -1,7 +1,7 @@
 # Google Play Console 提出チェックリスト（FairClass スマホ・タブレット版）
 
 `mobile/`（Expo SDK 57・Android）を Google Play に初めて出すまでの全項目を、Play Console で実際に触る順に並べた。
-既存アプリ UnitCalc（`ohru131/si-unit-calculator` の `docs/android-submission-checklist.md`）の手順を下敷きにしているが、
+既存アプリ UnitCalc（`katahimo/si-unit-calculator` の `docs/android-submission-checklist.md`）の手順を下敷きにしているが、
 **FairClass は広告・AdMob・アカウントが無く、扱うデータ（名簿）も違う**ので、答えは全部 FairClass のコードから取り直してある。
 
 関連資料（このフォルダ）:
