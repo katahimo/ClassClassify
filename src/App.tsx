@@ -213,7 +213,7 @@ export default function App() {
             ))}
           </select>
           <a
-            href="https://github.com/ohru131/ClassClassify"
+            href="https://github.com/katahimo/ClassClassify"
             target="_blank"
             rel="noreferrer"
             className="rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"

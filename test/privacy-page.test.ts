@@ -28,7 +28,7 @@ describe('公開用プライバシーポリシー', () => {
 
   it('URL だけをリンクにし、他はエスケープする', () => {
     expect(linkify('a <b> https://example.com/x 。')).toBe('a &lt;b&gt; <a href="https://example.com/x" rel="noopener">https://example.com/x</a> 。')
-    expect(linkify('GitHub（https://github.com/ohru131/ClassClassify）の')).toContain('href="https://github.com/ohru131/ClassClassify"')
+    expect(linkify('GitHub（https://github.com/katahimo/ClassClassify）の')).toContain('href="https://github.com/katahimo/ClassClassify"')
   })
 
   const outDir = mkdtempSync(join(tmpdir(), 'fairclass-dist-'))
@@ -50,7 +50,7 @@ describe('公開用プライバシーポリシー', () => {
     expect(html).toContain('Google Play')
     expect(html).toContain('href="https://policies.google.com/privacy"')
     expect(html).not.toMatch(/RevenueCat/i)
-    // 相対パス（GitHub Pages のサブパス /ClassClassify/ で動く）
+    // 相対パス（配信先のパスに依存しない。サブパスでもドメイン直下でも動く）
     expect(html).toMatch(/src="\.\.\/assets\/privacy-[^"]+\.js"/)
     expect(existsSync(join(outDir, 'index.html'))).toBe(true)
   }, 120_000)
